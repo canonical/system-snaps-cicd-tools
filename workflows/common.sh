@@ -39,7 +39,9 @@ build_and_download_snaps()
         elif [ "$base" = core20 ]; then
             archs=amd64,armhf,arm64
         else
-            archs=amd64,armhf,arm64,riscv64
+            archs=amd64,armhf,arm64
+            # TODO:
+            # add riscv64 once LP can build it in less than 6hrs
         fi
     else
         echo "Overriding build architectures to $build_architectures" >&2
