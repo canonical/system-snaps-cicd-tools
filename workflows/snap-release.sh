@@ -374,9 +374,8 @@ main()
     if [ "$base" != core ]; then
         cp "$build_d"/"$snap_name"_*_amd64.snap .
 
-        # Use yq to detect if there is an backends.openstack key, otherwise we run
-        # the google backend
-        for sp_backend in openstack-ext openstack google; do
+        # Use yq to detect if we have a backend to test
+        for sp_backend in openstack-ext openstack; do
             if yq -e ".backends.\"$sp_backend\"" ./spread.yaml >/dev/null; then
                 spread "$sp_backend":
                 break
