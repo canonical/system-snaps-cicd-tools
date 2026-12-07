@@ -40,7 +40,8 @@ def get_staged_version_from_yaml(manifest_y):
         for pkg in part_y['stage-packages']:
             # package_name=version
             pkg_data = pkg.split('=')
-            staged_v[pkg_data[0]] = pkg_data[1]
+            pkg_name = pkg_data[0].split(':')[0]
+            staged_v[pkg_name] = pkg_data[1]
 
     return staged_v
 
@@ -53,7 +54,8 @@ def get_primed_version_from_yaml(manifest_y):
     for pkg in manifest_y['primed-stage-packages']:
         # package_name=version
         pkg_data = pkg.split('=')
-        primed_v[pkg_data[0]] = pkg_data[1]
+        pkg_name = pkg_data[0].split(':')[0]
+        primed_v[pkg_name] = pkg_data[1]
 
     return primed_v
 
