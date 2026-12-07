@@ -38,6 +38,7 @@ build_and_download_snaps()
             archs=i386,amd64,armhf,arm64
         elif [ "$base" = core20 ]; then
             archs=amd64,armhf,arm64
+            snapcraft_channel=${snapcraft_channel:-8.x/stable}
         else
             archs=amd64,armhf,arm64
             # TODO:
